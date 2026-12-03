@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "embodied-ai-data"
+version = "0.1.0"
+description = "Load Embodied AI Labs robotics data samples: stereo egocentric video, 500 Hz IMU, Kalibr calibration and action labels on one clock."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Embodied AI Labs" }]
+keywords = ["robotics", "egocentric", "dataset", "imu", "kalibr", "robot-learning", "embodied-ai"]
+dependencies = ["numpy", "pandas", "pyyaml"]
+
+[project.optional-dependencies]
+video = ["opencv-python"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://www.embodiedaidata.com"
+Samples = "https://www.embodiedaidata.com/sample"
+"Data format" = "https://www.embodiedaidata.com/stereo-data"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/embodied_ai_data"]
