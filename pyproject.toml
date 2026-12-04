@@ -20,6 +20,8 @@ test = ["pytest"]
 [project.urls]
 Homepage = "https://www.embodiedaidata.com"
 Samples = "https://www.embodiedaidata.com/sample"
+Dataset = "https://huggingface.co/datasets/Embodied-AI-Data/stereo-egocentric-robotics-samples"
+Repository = "https://github.com/VanshGehlot/embodied-ai-data-loader"
 "Data format" = "https://www.embodiedaidata.com/stereo-data"
 
 [tool.hatch.build.targets.wheel]

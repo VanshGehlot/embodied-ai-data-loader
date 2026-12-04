@@ -2,16 +2,16 @@
 
 Load [Embodied AI Labs](https://www.embodiedaidata.com) robotics data samples in Python: side-by-side stereo egocentric video, a 500 Hz IMU and a magnetometer on one hardware clock, Kalibr camera and IMU calibration, and frame-timed action labels.
 
-The samples are real work recorded with a head-mounted stereo rig: engine rebuilds, electrical assembly, embroidery, metalwork, kitchens, farm planting and more. Download them free from the [samples page](https://www.embodiedaidata.com/sample), no sign-up needed.
+The samples are real work recorded with a head-mounted stereo rig: engine rebuilds, electrical assembly, embroidery, metalwork, kitchens, farm planting and more. Download them free from [Hugging Face](https://huggingface.co/datasets/Embodied-AI-Data/stereo-egocentric-robotics-samples) or the [samples page](https://www.embodiedaidata.com/sample), no sign-up needed.
 
 ```bash
-pip install git+https://github.com/Embodied-AI-Data/embodied-ai-data-loader
+pip install git+https://github.com/VanshGehlot/embodied-ai-data-loader
 ```
 
 ```python
 from embodied_ai_data import load_clip
 
-clip = load_clip("electrical-bench-assembly")   # an unzipped <clip>_data.zip
+clip = load_clip("electrical-bench-assembly")   # a clip folder (see below)
 clip.n_frames, clip.fps                         # 1800, 30.0
 clip.baseline_m                                 # 0.0601 (stereo baseline from calibration)
 clip.imu_at_frame(900)                          # IMU sample nearest to frame 900's exposure
@@ -20,6 +20,20 @@ clip.frame_labels()                             # one row per frame: action, pha
 clip.accel, clip.gyro                           # SI units (m/s², rad/s)
 clip.intrinsics("cam0")                         # 3x3 K for the left eye
 ```
+
+## Get the samples
+
+All clips are on Hugging Face:
+
+```python
+from huggingface_hub import snapshot_download
+from embodied_ai_data import load_clip
+
+root = snapshot_download("Embodied-AI-Data/stereo-egocentric-robotics-samples", repo_type="dataset")
+clip = load_clip(f"{root}/electrical-bench-assembly")
+```
+
+Or download a single clip's `<clip>_data.zip` from the [samples page](https://www.embodiedaidata.com/sample) and unzip it.
 
 ## What is in a clip folder
 
@@ -61,10 +75,10 @@ The code in this repository is MIT licensed. The sample **data** is not: it is p
 
 ```bibtex
 @misc{embodiedailabs2026samples,
-  title        = {Embodied AI Labs Stereo Egocentric Robotics Data Samples},
+  title        = {Embodied AI Labs Stereo Egocentric Robotics Samples},
   author       = {{Embodied AI Labs}},
   year         = {2026},
-  howpublished = {\url{https://www.embodiedaidata.com/sample}},
+  howpublished = {\url{https://huggingface.co/datasets/Embodied-AI-Data/stereo-egocentric-robotics-samples}},
   note         = {Stereo egocentric video, IMU, Kalibr calibration and action labels from real work sites}
 }
 ```
