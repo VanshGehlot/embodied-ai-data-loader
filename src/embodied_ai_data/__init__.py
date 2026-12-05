@@ -9,7 +9,7 @@ clock, Kalibr calibration and frame-timed action labels:
     clip.segment_at(12.0)           # action segment active at t = 12 s
     clip.baseline_m                 # stereo baseline from the calibration
 
-Free samples: https://www.embodiedaidata.com/sample
+Free samples: https://www.embodiedaidata.com/stereo
 """
 
 from .clip import Clip, Segment, load_clip, split_stereo

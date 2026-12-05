@@ -2,7 +2,7 @@
 
 Load [Embodied AI Labs](https://www.embodiedaidata.com) robotics data samples in Python: side-by-side stereo egocentric video, a 500 Hz IMU and a magnetometer on one hardware clock, Kalibr camera and IMU calibration, and frame-timed action labels.
 
-The samples are real work recorded with a head-mounted stereo rig: engine rebuilds, electrical assembly, embroidery, metalwork, kitchens, farm planting and more. Download them free from [Hugging Face](https://huggingface.co/datasets/Embodied-AI-Data/stereo-egocentric-robotics-samples) or the [samples page](https://www.embodiedaidata.com/sample), no sign-up needed.
+The samples are real work recorded with a head-mounted stereo rig: engine rebuilds, electrical assembly, embroidery, metalwork, kitchens, farm planting and more. Download them free from [Hugging Face](https://huggingface.co/datasets/Embodied-AI-Data/stereo-egocentric-robotics-samples) or the [samples page](https://www.embodiedaidata.com/stereo), no sign-up needed.
 
 ```bash
 pip install git+https://github.com/VanshGehlot/embodied-ai-data-loader
@@ -33,7 +33,7 @@ root = snapshot_download("Embodied-AI-Data/stereo-egocentric-robotics-samples", 
 clip = load_clip(f"{root}/electrical-bench-assembly")
 ```
 
-Or download a single clip's `<clip>_data.zip` from the [samples page](https://www.embodiedaidata.com/sample) and unzip it.
+Or download a single clip's `<clip>_data.zip` from the [samples page](https://www.embodiedaidata.com/stereo) and unzip it.
 
 ## What is in a clip folder
 
